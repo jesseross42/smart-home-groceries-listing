@@ -178,12 +178,20 @@ export async function deliverVoiceItem(
  *
  * The app is server-rendered, so the markup is on screen before any handler is
  * attached; typing or clicking before that point is silently lost. `#app`
- * carries `data-hydrated` once the root has mounted, which is the signal to
- * start interacting.
+ * carries `data-hydrated` once the root shell has mounted. The page itself can
+ * hydrate a moment later (React hydrates each route's Suspense boundary on its
+ * own), and a field filled in that gap keeps its text on screen while the form
+ * state stays empty. So this also waits until React owns every element in
+ * `<main>`: React tags each element it has hydrated with a `__reactFiber$` key.
  */
 export async function gotoList(page: Page, path = "/") {
 	await page.goto(path);
 	await expect(page.locator('#app[data-hydrated="true"]')).toBeAttached();
+	await page.waitForFunction(() =>
+		Array.from(document.querySelectorAll("main, main *")).every((element) =>
+			Object.keys(element).some((key) => key.startsWith("__reactFiber$")),
+		),
+	);
 }
 
 /**
