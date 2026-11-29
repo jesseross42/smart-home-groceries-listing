@@ -19,7 +19,8 @@ interface GroceryFixtures {
  * The dev-only TanStack Devtools button is hidden.
  *
  * Every test starts from an empty list, an empty confirmation queue, no
- * item rules, no saved shops, no dislikes and no delivery fees, and
+ * item rules, no saved shops, no dislikes, no delivery fees and no store
+ * memberships, and
  * every test fails if the browser threw, logged an error, or got a 5xx from the
  * backend — a feature that "works" while React complains in the console is not
  * working.
@@ -89,6 +90,11 @@ export const test = base.extend<GroceryFixtures>({
 				default_delivery_day: null,
 				allowed_delivery_days: [],
 			},
+		});
+
+		// Not a member anywhere, so prices are the shelf prices.
+		await request.put(`${API_BASE_URL}/api/store-memberships`, {
+			data: { stores: [{ store: "woolworths", member: false }] },
 		});
 
 		// The dev server's TanStack Devtools button floats over the page's
@@ -172,12 +178,20 @@ export async function deliverVoiceItem(
  *
  * The app is server-rendered, so the markup is on screen before any handler is
  * attached; typing or clicking before that point is silently lost. `#app`
- * carries `data-hydrated` once the root has mounted, which is the signal to
- * start interacting.
+ * carries `data-hydrated` once the root shell has mounted. The page itself can
+ * hydrate a moment later (React hydrates each route's Suspense boundary on its
+ * own), and a field filled in that gap keeps its text on screen while the form
+ * state stays empty. So this also waits until React owns every element in
+ * `<main>`: React tags each element it has hydrated with a `__reactFiber$` key.
  */
 export async function gotoList(page: Page, path = "/") {
 	await page.goto(path);
 	await expect(page.locator('#app[data-hydrated="true"]')).toBeAttached();
+	await page.waitForFunction(() =>
+		Array.from(document.querySelectorAll("main, main *")).every((element) =>
+			Object.keys(element).some((key) => key.startsWith("__reactFiber$")),
+		),
+	);
 }
 
 /**
