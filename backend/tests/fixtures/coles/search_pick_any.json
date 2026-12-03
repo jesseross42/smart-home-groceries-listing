@@ -1,0 +1,132 @@
+{
+  "pageProps": {
+    "searchResults": {
+      "noOfResults": 3,
+      "start": 0,
+      "pageSize": 48,
+      "keyword": "yoghurt",
+      "results": [
+        {
+          "_type": "PRODUCT",
+          "id": 3087071,
+          "adId": null,
+          "featured": false,
+          "name": "Greek Style Yoghurt Pouch Natural",
+          "brand": "Farmers Union",
+          "description": "FARMERS UNION GREEK STYLE YOGHURT POUCH  NATURAL YOGURT",
+          "size": "130g",
+          "availability": true,
+          "imageUris": [
+            {
+              "altText": "",
+              "type": "default",
+              "uri": "/3/3087071.jpg"
+            }
+          ],
+          "onlineHeirs": [
+            {
+              "aisle": "Pouch",
+              "category": "Yoghurt",
+              "subCategory": "Dairy, Eggs & Fridge"
+            }
+          ],
+          "pricing": {
+            "now": 2.9,
+            "was": 0,
+            "comparable": "$2.23/ 100g",
+            "promotionType": "SPECIAL",
+            "onlineSpecial": false,
+            "offerDescription": "Pick any 5 for $9",
+            "multiBuyPromotion": {
+              "type": "MultibuyMultiSku",
+              "id": "731254385",
+              "minQuantity": 5,
+              "reward": 1.8,
+              "unitPriceDisplay": "$1.38/ 100g"
+            }
+          }
+        },
+        {
+          "_type": "PRODUCT",
+          "id": 6601310,
+          "adId": null,
+          "featured": false,
+          "name": "No Added Sugar Kids Yogurt Pouch Banana",
+          "brand": "Farmers Union",
+          "description": "FARMERS UNION NAS KIDS YOGURT POUCH BANANA 130G",
+          "size": "130g",
+          "availability": true,
+          "imageUris": [
+            {
+              "altText": "",
+              "type": "default",
+              "uri": "/6/6601310.jpg"
+            }
+          ],
+          "onlineHeirs": [
+            {
+              "aisle": "Pouch",
+              "category": "Yoghurt",
+              "subCategory": "Dairy, Eggs & Fridge"
+            }
+          ],
+          "pricing": {
+            "now": 2.9,
+            "was": 0,
+            "comparable": "$2.23/ 100g",
+            "promotionType": "SPECIAL",
+            "onlineSpecial": false,
+            "offerDescription": "Pick any 5 for $9",
+            "multiBuyPromotion": {
+              "type": "MultibuyMultiSku",
+              "id": "731254385",
+              "minQuantity": 5,
+              "reward": 1.8,
+              "unitPriceDisplay": "$1.38/ 100g"
+            }
+          }
+        },
+        {
+          "_type": "PRODUCT",
+          "id": 2744734,
+          "adId": null,
+          "featured": false,
+          "name": "Petit Miam Vanilla Yoghurt Pouch",
+          "brand": "Yoplait",
+          "description": "YOPLAIT PETITE MIAM KIDS YOGHURT POUCH VANILLA",
+          "size": "70g",
+          "availability": true,
+          "imageUris": [
+            {
+              "altText": "",
+              "type": "default",
+              "uri": "/2/2744734.jpg"
+            }
+          ],
+          "onlineHeirs": [
+            {
+              "aisle": "Pouch",
+              "category": "Yoghurt",
+              "subCategory": "Dairy, Eggs & Fridge"
+            }
+          ],
+          "pricing": {
+            "now": 1.4,
+            "was": 0,
+            "comparable": "$2.00/ 100g",
+            "promotionType": "SPECIAL",
+            "onlineSpecial": false,
+            "offerDescription": "Pick any 5 for $4.75",
+            "multiBuyPromotion": {
+              "type": "MultibuyMultiSku",
+              "id": "731254467",
+              "minQuantity": 5,
+              "reward": 0.95,
+              "unitPriceDisplay": "$1.36/ 100g"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

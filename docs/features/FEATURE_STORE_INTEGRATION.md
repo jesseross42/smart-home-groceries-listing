@@ -115,8 +115,13 @@ and 2026-10-06 (lookup) —
 - `was` / `WasPrice` only count when higher than the current price.
 - Mix-and-match offers (`Deal.group_id`): Coles `multiBuyPromotion.id` when
   its `type` is `MultibuyMultiSku`; Woolworths the `/Shop/OfferGroup/<id>`
-  link in `CentreTag.TagContent`, only when the tag says "Any N for $X". A
-  plain Woolworths "2 for $6.50" stays priced per product.
+  link in `CentreTag.TagContent`, whatever the tag's wording. Checked live on
+  2026-12-03 (signed out): a Woolworths "2 for $4.50" tag shared by several
+  Coca-Cola products links them to one offer group, and a guest trolley
+  priced one Classic plus one Zero Sugar at $4.50 together. Coles products in
+  one "Pick any 5 for $9" share `multiBuyPromotion.id`, and another pick-any
+  offer has its own id. Trimmed copies: `search_offer_groups.json`
+  (Woolworths), `search_pick_any.json` (Coles).
 
 ### Member prices
 Woolworths `CentreTag.MemberPriceData.PromotionalPrice` → `Product.member_price`
@@ -124,7 +129,10 @@ Woolworths `CentreTag.MemberPriceData.PromotionalPrice` → `Product.member_pric
 `CentreTag.IsRegisteredRewardCardPromotion` is true, or whose
 `ImageTag.FallbackText` is `Member Price` with no member shelf price, is
 `member_only`. Shapes are from public open-source scrapers, not a captured
-response; checking them live is
+response. A signed-out search on 2026-12-03 returned no member prices at all
+(`MemberPriceData` null, `IsRegisteredRewardCardPromotion` false on every
+product of 20 searches), so checking them needs a signed-in Everyday Rewards
+session; that remains in
 [#116](https://github.com/jesseross42/smart-home-groceries-listing/issues/116).
 
 Settings › Member prices (`/settings/member-prices`, table

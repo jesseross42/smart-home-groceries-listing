@@ -208,6 +208,19 @@ mod tests {
     }
 
     #[test]
+    fn pick_any_offers_from_a_live_search_group_by_offer_id() {
+        let json = include_str!("../../../../tests/fixtures/coles/search_pick_any.json");
+        let found = products(serde_json::from_str(json).unwrap(), "https://example.test");
+        let deal = |id: &str| found.iter().find(|p| p.product_id == id).unwrap().deals[0].clone();
+        let natural = deal("3087071");
+        assert_eq!(natural.group_id.as_deref(), Some("731254385"));
+        assert_eq!(natural.description, "Pick any 5 for $9");
+        assert_eq!(natural.unit_price, dec!(1.8));
+        assert_eq!(deal("6601310").group_id, natural.group_id);
+        assert_eq!(deal("2744734").group_id.as_deref(), Some("731254467"));
+    }
+
+    #[test]
     fn weighed_produce_reads_the_comparable_string() {
         let products = fixture();
         let bananas = products.iter().find(|p| p.product_id == "409499").unwrap();
