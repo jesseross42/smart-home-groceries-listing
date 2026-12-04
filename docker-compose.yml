@@ -19,7 +19,7 @@ services:
 
   # Optional Core. Keep this on the Compose network and use a dedicated database role.
   supertokens:
-    image: supertokens/supertokens-postgresql:12.5.0
+    image: supertokens/supertokens-postgresql:12.5.1
     profiles: ["auth"]
     environment:
       POSTGRESQL_CONNECTION_URI: ${SUPERTOKENS_DATABASE_URL:-}
