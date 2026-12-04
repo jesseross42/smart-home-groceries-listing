@@ -59,6 +59,8 @@ export interface StoreTab {
 	fill: SelfContained;
 	/** A read-only program that refreshes the planner’s windows. */
 	refresh: SelfContained;
+	/** A read-only program that imports the store's finished orders, where built. */
+	importOrders?: SelfContained;
 	/** Self-contained helpers handed to `fill`, by name. */
 	helpers: Record<string, SelfContained>;
 }

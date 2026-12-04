@@ -23,6 +23,8 @@ pub struct PurchaseOrderResponse {
     pub store_name: &'static str,
     pub source: PurchaseSource,
     pub trolley_handoff_id: Option<Uuid>,
+    /// The store's own order id, once known.
+    pub store_order_id: Option<String>,
     pub bought_at: DateTime<Utc>,
     pub items_total: Decimal,
     pub delivery_fee: Decimal,
@@ -41,6 +43,7 @@ impl From<PurchaseOrder> for PurchaseOrderResponse {
             store_name: order.store.display_name(),
             source: order.source,
             trolley_handoff_id: order.trolley_handoff_id,
+            store_order_id: order.store_order_id,
             bought_at: order.bought_at,
             items_total: order.items_total,
             delivery_fee: order.delivery_fee,
