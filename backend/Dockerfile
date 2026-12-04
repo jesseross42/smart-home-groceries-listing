@@ -1,7 +1,7 @@
 # Multi-stage build: compile with the full toolchain, ship a small runtime
 # image containing one statically-linked-ish binary and no build tools.
 
-FROM rust:1.100-slim-bookworm AS builder
+FROM rust:1.100-slim-trixie AS builder
 WORKDIR /build
 
 # cmake, clang, libclang and g++ build BoringSSL, which `wreq` uses to
@@ -29,7 +29,7 @@ COPY src ./src
 RUN touch src/main.rs src/lib.rs \
  && cargo build --release --locked
 
-FROM debian:bookworm-slim AS runtime
+FROM debian:trixie-slim AS runtime
 
 # ca-certificates: the process makes HTTPS requests. (The store
 # client carries its own root store and needs nothing extra.)

@@ -40,7 +40,7 @@ jobs:
       # The runner's bundled Compose can reject watch.initial_sync.
       - uses: docker/setup-compose-action@v2
         with:
-          version: v5.6.1
+          version: v5.8.1
       - run: pnpm install --frozen-lockfile
       - run: make test-tooling
 
@@ -60,5 +60,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v7
+      - uses: astral-sh/setup-uv@v10.4.2
       - run: uvx --from actionlint-py actionlint
