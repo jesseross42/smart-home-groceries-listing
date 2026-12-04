@@ -5,7 +5,8 @@
 //! Payment happens on the store's website, which the app never sees, so a
 //! shop saved by mistake can be undone ([`undo`]). The saved purchases feed
 //! the product picker ([`history`]) and the spending analysis
-//! (`services/spending/`).
+//! (`services/spending/`). Orders read from a store's own order history are
+//! saved as shops too ([`import`]).
 //!
 //! Each product bought has one record ([`products`]), which gives the
 //! spending analysis its category. SQL lives in [`repository`] (writes),
@@ -14,6 +15,8 @@
 pub mod category;
 mod fee;
 pub mod history;
+pub mod import;
+mod import_repository;
 mod log;
 mod pooling;
 mod price;

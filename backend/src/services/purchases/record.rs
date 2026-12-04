@@ -119,7 +119,7 @@ async fn save(
     for (line, share) in bought.iter().zip(shares) {
         let item_key = items::normalise(&line.item_name);
         let purchase = NewPurchase {
-            grocery_item_id: line.grocery_item_id,
+            grocery_item_id: Some(line.grocery_item_id),
             item_name: &line.item_name,
             item_key: &item_key,
             item_status_before: line.item_status_before,

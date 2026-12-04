@@ -10,6 +10,7 @@
  * stops there and never places the order. Rebuild it (drag it
  * again) if the backend URL or `STORE_TAB_SECRET` changes.
  */
+import { publishOrderHistory } from "#/lib/store-tab/import-order-history";
 import { publishDeliveryWindows } from "#/lib/store-tab/refresh-delivery-windows";
 import type { FillTrolleyConfig, StoreTab } from "#/lib/store-tab/store-tab";
 
@@ -83,6 +84,24 @@ export function deliveryWindowsBookmarklet(
 	);
 	const show =
 		".then(function(r){alert(r.message)},function(e){alert('Could not refresh delivery windows: '+e.message)});void 0";
+	return `javascript:${encodeURIComponent(program + show)}`;
+}
+
+/**
+ * A separate bookmark that imports the store's finished orders; it only
+ * reads. `null` for a store whose import is not built.
+ */
+export function orderHistoryBookmarklet(
+	tab: StoreTab,
+	config: FillTrolleyConfig,
+): string | null {
+	if (!tab.importOrders) return null;
+	const program = fillCall(
+		{ fill: tab.importOrders, helpers: { publishOrders: publishOrderHistory } },
+		config,
+	);
+	const show =
+		".then(function(r){alert(r.message)},function(e){alert('Could not import orders: '+e.message)});void 0";
 	return `javascript:${encodeURIComponent(program + show)}`;
 }
 

@@ -131,8 +131,11 @@ Woolworths `CentreTag.MemberPriceData.PromotionalPrice` → `Product.member_pric
 `member_only`. Shapes are from public open-source scrapers, not a captured
 response. A signed-out search on 2026-12-03 returned no member prices at all
 (`MemberPriceData` null, `IsRegisteredRewardCardPromotion` false on every
-product of 20 searches), so checking them needs a signed-in Everyday Rewards
-session; that remains in
+product of 20 searches). Signed in on 2026-12-04, 27 more searches (12
+terms, specials and all, plus "member price") showed none either, and no
+"Any N for $X" tag: Woolworths was running no member prices in search that
+day, so the shapes are still unconfirmed. Capturing one when it appears
+remains in
 [#116](https://github.com/jesseross42/smart-home-groceries-listing/issues/116).
 
 Settings › Member prices (`/settings/member-prices`, table

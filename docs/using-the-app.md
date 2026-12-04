@@ -16,6 +16,7 @@ and API details are in [`features/`](features/).
 | [Change the delivery window](#change-the-delivery-window) | woolworths.com.au |
 | [Coles shop](#coles-shop) | Web app, then coles.com.au in Chrome |
 | [Undo a recorded purchase](#undo-a-recorded-purchase) | Web app |
+| [Import past Coles orders](#import-past-coles-orders) | Web app **Order › History**, then coles.com.au |
 | [Spending analysis](#spending-analysis) | Web app **Order › History** |
 | [Product dislikes](#product-dislikes) | Web app, **Select item** page and `/settings/dislikes` |
 | [Access log review](#access-log-review) | Web app **Settings › Logs** |
@@ -254,6 +255,29 @@ to the status it had before. The Woolworths trolley is not touched.
 - Later: **Order › History → Undo** on the shop.
 
 **Verify:** the items are back on **Grocery List**.
+
+---
+
+## Import past Coles orders
+
+Saves the finished orders in the Coles account's order history as shops, so
+**Order › History** shows what was really paid. Read-only on Coles: the
+bookmark never touches the trolley, an order or payment. Woolworths orders
+cannot be imported yet.
+
+1. Web app: **Order › History → Import past orders from the stores**. Drag
+   **Import Coles orders** to the bookmarks bar (once; drag it again after
+   `STORE_TAB_SECRET` or the backend URL changes).
+2. coles.com.au, signed in: press **Import Coles orders**. The alert reads
+   `Imported N orders. M already saved.`
+3. Web app: reload **Order › History**.
+
+Each order is saved once, however often the bookmark runs. An order that a
+trolley fill already saved is matched to that shop rather than added again.
+**Undo** on an imported shop deletes it; the next import brings it back.
+
+**Verify:** **Saved shops** lists each order under its placement date with
+the total Coles charged.
 
 ---
 

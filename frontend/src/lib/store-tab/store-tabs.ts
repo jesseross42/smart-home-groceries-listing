@@ -12,6 +12,7 @@ import {
 import { chooseWoolworthsWindow } from "#/lib/store-tab/choose-woolworths-window";
 import { fillColesTrolley } from "#/lib/store-tab/fill-coles-trolley";
 import { fillWoolworthsTrolley } from "#/lib/store-tab/fill-woolworths-trolley";
+import { importColesOrders } from "#/lib/store-tab/import-order-history";
 import { pickColesDeliverySlot } from "#/lib/store-tab/pick-coles-delivery-slot";
 import { pickWoolworthsAddress } from "#/lib/store-tab/pick-woolworths-address";
 import {
@@ -46,6 +47,7 @@ export const COLES_TAB: StoreTab = {
 	reservesDelivery: true,
 	fill: fillColesTrolley,
 	refresh: refreshColesWindows,
+	importOrders: importColesOrders,
 	helpers: {
 		readSlots: readColesSlots,
 		chooseSlot: chooseColesSlot,

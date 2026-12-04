@@ -10,6 +10,7 @@ export function orderFixture(
 		store_name: "Woolworths",
 		source: "trolley_fill",
 		trolley_handoff_id: "handoff-1",
+		store_order_id: null,
 		bought_at: "2026-10-02T01:00:00Z",
 		items_total: "18.20",
 		delivery_fee: "15",
