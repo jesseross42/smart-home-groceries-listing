@@ -1,0 +1,195 @@
+{
+  "Products": [
+    {
+      "Products": [
+        {
+          "Stockcode": 32731,
+          "Name": "Coca-Cola Classic  Soft Drink Bottle",
+          "Brand": "Coca-Cola",
+          "PackageSize": "1.25L",
+          "Price": 4.5,
+          "WasPrice": 4.5,
+          "CupPrice": 3.6,
+          "CupMeasure": "1L",
+          "IsOnSpecial": false,
+          "IsAvailable": true,
+          "IsSponsoredAd": false,
+          "UrlFriendlyName": "coca-cola-classic-soft-drink-bottle",
+          "SmallImageFile": "https://cdn0.woolworths.media/content/wowproductimages/small/032731.jpg",
+          "CentreTag": {
+            "TagContent": "<a title=\"2 for $4.50\" href=\"/Shop/OfferGroup/23894763\"><span>2 for $4.50 - $1.80/1L</span><i aria-hidden=\"true\" class=\"iconAct-Chevron_Right\"></i></a> ",
+            "TagContentText": "2 for $4.50 - $1.80/1L ",
+            "TagType": "Html",
+            "MultibuyData": {
+              "Quantity": 2,
+              "Price": 4.5,
+              "CupTag": "$1.80/1L"
+            },
+            "MemberPriceData": null,
+            "PromotionType": "NOT_SET",
+            "IsRegisteredRewardCardPromotion": false
+          },
+          "ImageTag": {
+            "FallbackText": "Buy More Save More"
+          },
+          "AdditionalAttributes": {
+            "piescategorynamesjson": "[\"Soft Drinks\"]",
+            "sapcategoryname": "CARBONATED SOFT DRINKS"
+          }
+        }
+      ]
+    },
+    {
+      "Products": [
+        {
+          "Stockcode": 623034,
+          "Name": "Coca-Cola Zero Sugar Soft Drink Bottle",
+          "Brand": "Coca-Cola",
+          "PackageSize": "1.25L",
+          "Price": 4.5,
+          "WasPrice": 4.5,
+          "CupPrice": 3.6,
+          "CupMeasure": "1L",
+          "IsOnSpecial": false,
+          "IsAvailable": true,
+          "IsSponsoredAd": false,
+          "UrlFriendlyName": "coca-cola-zero-sugar-soft-drink-bottle",
+          "SmallImageFile": "https://cdn0.woolworths.media/content/wowproductimages/small/623034.jpg",
+          "CentreTag": {
+            "TagContent": "<a title=\"2 for $4.50\" href=\"/Shop/OfferGroup/23894763\"><span>2 for $4.50 - $1.80/1L</span><i aria-hidden=\"true\" class=\"iconAct-Chevron_Right\"></i></a> ",
+            "TagContentText": "2 for $4.50 - $1.80/1L ",
+            "TagType": "Html",
+            "MultibuyData": {
+              "Quantity": 2,
+              "Price": 4.5,
+              "CupTag": "$1.80/1L"
+            },
+            "MemberPriceData": null,
+            "PromotionType": "NOT_SET",
+            "IsRegisteredRewardCardPromotion": false
+          },
+          "ImageTag": {
+            "FallbackText": "Buy More Save More"
+          },
+          "AdditionalAttributes": {
+            "piescategorynamesjson": "[\"Soft Drinks\"]",
+            "sapcategoryname": "CARBONATED SOFT DRINKS"
+          }
+        }
+      ]
+    },
+    {
+      "Products": [
+        {
+          "Stockcode": 7985,
+          "Name": "Pepsi Max Cola No Sugar Soft Drink Bottle",
+          "Brand": "Pepsi",
+          "PackageSize": "1.25L",
+          "Price": 2.4,
+          "WasPrice": 4,
+          "CupPrice": 1.92,
+          "CupMeasure": "1L",
+          "IsOnSpecial": true,
+          "IsAvailable": true,
+          "IsSponsoredAd": false,
+          "UrlFriendlyName": "pepsi-max-cola-no-sugar-soft-drink-bottle",
+          "SmallImageFile": "https://cdn0.woolworths.media/content/wowproductimages/small/007985.jpg",
+          "CentreTag": {
+            "TagContent": null,
+            "TagContentText": null,
+            "TagType": "None",
+            "MultibuyData": null,
+            "MemberPriceData": null,
+            "PromotionType": "NOT_SET",
+            "IsRegisteredRewardCardPromotion": false
+          },
+          "ImageTag": {
+            "FallbackText": "40% Off"
+          },
+          "AdditionalAttributes": {
+            "piescategorynamesjson": "[\"Soft Drinks\"]",
+            "sapcategoryname": "CARBONATED SOFT DRINKS"
+          }
+        }
+      ]
+    },
+    {
+      "Products": [
+        {
+          "Stockcode": 703393,
+          "Name": "Schweppes Lemonade Soft Drink Bottle",
+          "Brand": "Schweppes",
+          "PackageSize": "1.1L",
+          "Price": 3.3,
+          "WasPrice": 3.3,
+          "CupPrice": 3,
+          "CupMeasure": "1L",
+          "IsOnSpecial": false,
+          "IsAvailable": true,
+          "IsSponsoredAd": false,
+          "UrlFriendlyName": "schweppes-lemonade-soft-drink-bottle",
+          "SmallImageFile": "https://cdn0.woolworths.media/content/wowproductimages/small/703393.jpg",
+          "CentreTag": {
+            "TagContent": "<a title=\"2 for $4.50\" href=\"/Shop/OfferGroup/25392026\"><span>2 for $4.50 - $2.05/1L</span><i aria-hidden=\"true\" class=\"iconAct-Chevron_Right\"></i></a> ",
+            "TagContentText": "2 for $4.50 - $2.05/1L ",
+            "TagType": "Html",
+            "MultibuyData": {
+              "Quantity": 2,
+              "Price": 4.5,
+              "CupTag": "$2.05/1L"
+            },
+            "MemberPriceData": null,
+            "PromotionType": "NOT_SET",
+            "IsRegisteredRewardCardPromotion": false
+          },
+          "ImageTag": {
+            "FallbackText": "Buy More Save More"
+          },
+          "AdditionalAttributes": {
+            "piescategorynamesjson": "[\"Soft Drinks\"]",
+            "sapcategoryname": "CARBONATED SOFT DRINKS"
+          }
+        }
+      ]
+    },
+    {
+      "Products": [
+        {
+          "Stockcode": 707972,
+          "Name": "Schweppes Traditional Brown Creaming Soda Soft Drink Bottle",
+          "Brand": "Schweppes",
+          "PackageSize": "1.1L",
+          "Price": 3.3,
+          "WasPrice": 3.3,
+          "CupPrice": 3,
+          "CupMeasure": "1L",
+          "IsOnSpecial": false,
+          "IsAvailable": true,
+          "IsSponsoredAd": false,
+          "UrlFriendlyName": "schweppes-traditional-brown-creaming-soda-soft-drink-bottle",
+          "SmallImageFile": "https://cdn0.woolworths.media/content/wowproductimages/small/707972.jpg",
+          "CentreTag": {
+            "TagContent": "<a title=\"2 for $4.50\" href=\"/Shop/OfferGroup/25392026\"><span>2 for $4.50 - $2.05/1L</span><i aria-hidden=\"true\" class=\"iconAct-Chevron_Right\"></i></a> ",
+            "TagContentText": "2 for $4.50 - $2.05/1L ",
+            "TagType": "Html",
+            "MultibuyData": {
+              "Quantity": 2,
+              "Price": 4.5,
+              "CupTag": "$2.05/1L"
+            },
+            "MemberPriceData": null,
+            "PromotionType": "NOT_SET",
+            "IsRegisteredRewardCardPromotion": false
+          },
+          "ImageTag": {
+            "FallbackText": "Buy More Save More"
+          },
+          "AdditionalAttributes": {
+            "piescategorynamesjson": "[\"Soft Drinks\"]",
+            "sapcategoryname": "CARBONATED SOFT DRINKS"
+          }
+        }
+      ]
+    }
+  ]
+}

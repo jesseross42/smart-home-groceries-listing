@@ -22,8 +22,8 @@ use uuid::Uuid;
 use crate::auth::secret::verify_shared_secret;
 use crate::error::ApiError;
 use crate::models::schemas::{
-    DeliveryWindowsReport, StoreTabClaimRequest, StoreTabClaimResponse, StoreTabReportRequest,
-    TrolleyHandoffResponse,
+    DeliveryWindowsReport, OrderHistoryReport, OrderHistoryResponse, StoreTabClaimRequest,
+    StoreTabClaimResponse, StoreTabReportRequest, TrolleyHandoffResponse,
 };
 use crate::routes::extract::AnyContentTypeJson;
 use crate::services::delivery_day_fees::DeliveryDayFeeService;
@@ -47,6 +47,7 @@ pub fn router(state: AppState) -> Router<AppState> {
             "/api/store-tab/delivery-windows",
             post(report_delivery_windows),
         )
+        .route("/api/store-tab/order-history", post(report_order_history))
         .layer(middleware::from_fn_with_state(state, allow_store_origins))
 }
 
@@ -111,21 +112,43 @@ async fn report_delivery_windows(
     AnyContentTypeJson(body): AnyContentTypeJson<DeliveryWindowsReport>,
 ) -> Result<StatusCode, ApiError> {
     check_secret(&state, &body.secret)?;
-    let expected = state
-        .settings
-        .stores
-        .base_url(body.store)
-        .trim_end_matches('/');
+    check_store_origin(&state, &headers, body.store, "A delivery report")?;
+    delivery_windows::replace(&state.pool, body.store, body.windows).await?;
+    Ok(StatusCode::NO_CONTENT)
+}
+
+/// `POST /api/store-tab/order-history` — saves the store's finished orders
+/// as shops, each once (`services/purchases/import`). 401 unless it comes
+/// from that store's own website.
+async fn report_order_history(
+    State(state): State<AppState>,
+    headers: HeaderMap,
+    AnyContentTypeJson(body): AnyContentTypeJson<OrderHistoryReport>,
+) -> Result<Json<OrderHistoryResponse>, ApiError> {
+    check_secret(&state, &body.secret)?;
+    check_store_origin(&state, &headers, body.store, "An order history report")?;
+    let orders: Vec<_> = body.orders.into_iter().map(Into::into).collect();
+    let imported = purchases::import::import(&state.pool, body.store, &orders).await?;
+    Ok(Json(imported.into()))
+}
+
+/// 401 unless the request's `Origin` is `store`'s own website.
+fn check_store_origin(
+    state: &AppState,
+    headers: &HeaderMap,
+    store: Store,
+    what: &str,
+) -> Result<(), ApiError> {
+    let expected = state.settings.stores.base_url(store).trim_end_matches('/');
     if headers
         .get(header::ORIGIN)
         .is_none_or(|origin| origin.as_bytes() != expected.as_bytes())
     {
-        return Err(ApiError::Unauthorized(
-            "A delivery report must come from its store tab".into(),
-        ));
+        return Err(ApiError::Unauthorized(format!(
+            "{what} must come from its store tab"
+        )));
     }
-    delivery_windows::replace(&state.pool, body.store, body.windows).await?;
-    Ok(StatusCode::NO_CONTENT)
+    Ok(())
 }
 
 /// 401 unless the body carries the configured store-tab secret.

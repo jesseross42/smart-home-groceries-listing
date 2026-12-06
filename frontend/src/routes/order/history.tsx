@@ -5,6 +5,7 @@ import {
 } from "@tanstack/react-router";
 import { toast } from "sonner";
 
+import { ImportStoreOrders } from "#/components/analysis/import-store-orders";
 import { LatestOrderCard } from "#/components/analysis/latest-order-card";
 import { RecentShops } from "#/components/analysis/recent-shops";
 import { SpendingFilters } from "#/components/analysis/spending-filters";
@@ -39,7 +40,8 @@ export const Route = createFileRoute("/order/history")({
  *
  * The newest shop on top, then the filters, then four views of the same
  * spending: over time, by item (with each item's price history), by store
- * and by category. Saved shops are listed last, each with Undo.
+ * and by category. Saved shops are listed with Undo, then the bookmarks
+ * that import the stores' own past orders.
  */
 function AnalysisPage() {
 	const { report, orders } = Route.useLoaderData();
@@ -84,6 +86,7 @@ function AnalysisPage() {
 				onRecategorise={recategorise}
 			/>
 			<RecentShops orders={orders} onChanged={() => router.invalidate()} />
+			<ImportStoreOrders />
 		</div>
 	);
 }

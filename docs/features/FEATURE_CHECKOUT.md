@@ -41,7 +41,15 @@ are linked to the store account the household is signed in to.
 when something was added; OK opens `/shop/checkout`; the built bookmarklet
 asks the question), `fill-coles-trolley.test.ts` (the Coles question).
 
+## Decided, not built yet
+Both were kept in scope on 2026-12-04
+([#84](https://github.com/jesseross42/smart-home-groceries-listing/issues/84)):
+- Detecting a saved payment method before checkout
+  ([#122](https://github.com/jesseross42/smart-home-groceries-listing/issues/122)).
+  Only a yes/no reaches the app; no card detail is ever read, stored or sent.
+- Order tracking
+  ([#123](https://github.com/jesseross42/smart-home-groceries-listing/issues/123)),
+  sharing order identity with the order-history import (#78).
+
 ## Not built
-- Detecting a saved payment method before checkout.
-- Order tracking (spec: low priority).
 - Server-side checkout and stored store credentials (see above).

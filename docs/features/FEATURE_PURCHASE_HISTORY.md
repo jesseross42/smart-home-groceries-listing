@@ -1,6 +1,7 @@
 # Feature: Purchase History
 
-Status: **implemented** for Woolworths and Coles handoffs. Every product
+Status: **implemented** for Woolworths and Coles handoffs, and for importing
+Coles' own order history. Every product
 reported as added by the store tab is saved as bought, with its price, so the
 product picker can show past purchases and Order › History can show spending
 (`FEATURE_SPENDING_ANALYSIS.md`). Steps for people: `docs/using-the-app.md`
@@ -10,9 +11,9 @@ step with this spec.
 ## When a shop counts as bought
 The app cannot see payment. Jesse chose (2026-10-02): **a shop is bought
 when the store tab reports a filled trolley.** He wants this as automatic as
-possible, and **every save must be easy to undo**. Importing the stores'
-own order history later is the goal; `purchase_orders.source` leaves room
-for it (only `trolley_fill` today).
+possible, and **every save must be easy to undo**. The stores' own order
+history is imported as well (`source = store_order`, see **Order history
+import**).
 
 ```
 bookmark report (routes/store_tab.rs) ─▶ 200 to the bookmark at once
@@ -66,6 +67,40 @@ bookmark report (routes/store_tab.rs) ─▶ 200 to the bookmark at once
 - **No suggestions.** History is shown as facts (times bought, prices paid);
   nothing ranks or recommends a product by it.
 
+## Order history import
+[Issue #78](https://github.com/jesseross42/smart-home-groceries-listing/issues/78).
+The **Import Coles orders** bookmark (Order › History) runs in the
+household's logged-in Coles tab (`lib/store-tab/import-order-history.ts`),
+reads the newest 40 finished orders and posts them to
+`POST /api/store-tab/order-history` (`STORE_TAB_SECRET`, and the `Origin`
+must be that store's website). It only reads; the delivery address and
+payment details in Coles' answers are never sent. `services/purchases/import.rs`
+saves each order as a shop:
+
+- **Once per store order:** `(store, store_order_id)` is unique; importing
+  again answers `already_saved`.
+- **Not beside its trolley fill:** an order placed up to 7 days after a
+  `trolley_fill` shop at the same store, sharing at least half of the
+  order's products, *is* that shop. The shop takes the `store_order_id`
+  (`matched`) and keeps the prices saved at fill time; nothing is added.
+- **Prices are the store's:** `total_price` is what the line cost,
+  `unit_price` the total over the quantity, `shelf_price` the price before
+  the saving when Coles shows one. `delivery_fee` holds every fee on the
+  order (order total minus items: delivery and bags), split across lines
+  like a trolley fill's.
+- **No list item:** `grocery_item_id` is NULL, `item_name` is the product's
+  name, and no store category is known (the category comes from the name).
+- **Only finished orders:** the bookmark skips cancelled and active orders.
+- **Undo** deletes an imported shop; the next import saves it again.
+
+Checked on 2026-12-04 by running the script read-only in a logged-in Coles
+tab: three orders, each one's lines plus fees equal to Coles' order total.
+Coles' `orderPlacementTime` has no time zone and is read as the browser's.
+
+| Method | Path | Answer |
+|---|---|---|
+| `POST` | `/api/store-tab/order-history` `{secret, store, orders: [{order_id, placed_at, fees, lines: [{product_id, product_name, brand, package_size, quantity, total_price, shelf_price}]}]}` | 200 `{imported, already_saved, matched}`; 401 wrong secret or origin; 422 no orders, more than 50, or an amount or quantity out of range |
+
 ## Endpoints (all Clerk)
 
 | Method | Path | Answer |
@@ -89,7 +124,9 @@ category_source, refreshed_at), backfilled from each product's newest
 purchase with that purchase's category, then the foreign key from
 `purchases`. Migration `20261127090000_retire_purchase_category` makes
 `purchases.category` and `category_source` nullable, and
-`20261128090000_drop_purchase_category` drops them. The drop is a planned
+`20261128090000_drop_purchase_category` drops them. Migration
+`20261204090000_store_order_import` adds `purchase_orders.store_order_id`
+(unique per store) and the `store_order` source. The drop is a planned
 data removal listed in `scripts/planned-removals.json`
 (`docs/production.md`, "Planned data removal").
 
@@ -107,14 +144,29 @@ data removal listed in `scripts/planned-removals.json`
   comparison), `components/trolley/saved-purchase.tsx` (Undo in the sheet).
 
 ## Not built
-- Importing past orders from Woolworths or Coles
+- Importing past orders from **Woolworths**
   ([issue #78](https://github.com/jesseross42/smart-home-groceries-listing/issues/78)).
+  The backend takes them already. Seen live on 2026-12-04: the "My orders"
+  page reads `GET https://prod.mobile-api.woolworths.com.au/wow/v1/orders/api/orders`
+  (list, by `shopperId`) and `…/api/orders/{OrderId}` (`OrderProducts[].Ordered`
+  and `.Supplied`, `GroceryFees[]`; lines plus fees equal `Total`) with an
+  `x-api-key` header from the page's own script. A bookmark that reads that
+  key from the script was tried and refused (401), so no Woolworths import
+  ships. It needs a decision on how to get that key, or another source.
+- Importing through the desktop store window; the bookmark runs in a
+  browser tab.
+- Substituted products are saved under the product ordered.
 
 ## Tests
 - `backend/tests/purchase_history.rs` — save after fill, once per handoff,
   nothing added, Undo (twice, deleted item), picker lookup, recategorise,
   auth. Saving is in the background: tests poll
   (`tests/common/purchases.rs` `orders_once_saved`).
+- `backend/tests/order_history_import.rs` — an order saved with its prices,
+  twice imported, the same id at another store, matched to its trolley
+  fill, not matched by other products or a late date, Undo, secret and
+  origin, invalid reports. `frontend/src/lib/__tests__/import-order-history.test.ts`
+  — the Coles script and the serialized bookmark.
 - `backend/tests/bought_products.rs` — record kept on save, Undo removes
   or refreshes it, an older purchase never overwrites a newer one.
   `bought_products_backfill.rs` — the migration on existing purchases.

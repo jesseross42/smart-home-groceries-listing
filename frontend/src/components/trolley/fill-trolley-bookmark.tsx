@@ -4,11 +4,13 @@ import { useFillTrolleyConfig } from "#/hooks/useFillTrolleyConfig";
 import {
 	bookmarklet,
 	deliveryWindowsBookmarklet,
+	orderHistoryBookmarklet,
 } from "#/lib/store-tab/bookmarklet";
 import type { StoreTab } from "#/lib/store-tab/store-tab";
 
 /**
  * A store's "Fill … trolley" link, to drag to the bookmarks bar once.
+ * `refreshWindows` and `importOrders` make its read-only siblings instead.
  *
  * It is built with the store-tab secret from the backend. React refuses
  * `javascript:` URLs in `href`, so the link's address is set on the element
@@ -17,22 +19,31 @@ import type { StoreTab } from "#/lib/store-tab/store-tab";
 export function FillTrolleyBookmark({
 	tab,
 	refreshWindows = false,
+	importOrders = false,
 }: {
 	tab: StoreTab;
 	refreshWindows?: boolean;
+	importOrders?: boolean;
 }) {
 	const link = useRef<HTMLAnchorElement>(null);
 	const { config, failed } = useFillTrolleyConfig();
-	const build = refreshWindows ? deliveryWindowsBookmarklet : bookmarklet;
+	const build = importOrders
+		? orderHistoryBookmarklet
+		: refreshWindows
+			? deliveryWindowsBookmarklet
+			: bookmarklet;
 	const href = config ? build(tab, config) : null;
-	const label = refreshWindows
-		? `Refresh ${tab.storeName} windows`
-		: tab.bookmarkName;
+	const label = importOrders
+		? `Import ${tab.storeName} orders`
+		: refreshWindows
+			? `Refresh ${tab.storeName} windows`
+			: tab.bookmarkName;
 
 	useEffect(() => {
 		if (href) link.current?.setAttribute("href", href);
 	}, [href]);
 
+	if (config && !href) return null;
 	if (failed) {
 		return (
 			<p className="text-sm text-destructive">
