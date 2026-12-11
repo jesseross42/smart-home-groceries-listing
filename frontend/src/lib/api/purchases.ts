@@ -14,9 +14,12 @@ export interface PurchaseOrder {
 	id: string;
 	store: StoreId;
 	store_name: string;
-	source: "trolley_fill";
+	/** A trolley fill, or the store's own order history. */
+	source: "trolley_fill" | "store_order";
 	/** The trolley fill it was saved from. */
 	trolley_handoff_id: string | null;
+	/** The store's own order id, once known. */
+	store_order_id: string | null;
 	bought_at: string;
 	items_total: string;
 	delivery_fee: string;

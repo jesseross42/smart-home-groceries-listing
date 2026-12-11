@@ -16,7 +16,8 @@ use crate::services::stores::Store;
 /// The `purchase_orders` columns, in [`PurchaseOrder`]'s order.
 macro_rules! order_columns {
     () => {
-        "id, store, items_total, delivery_fee, recorded_by, source, trolley_handoff_id, bought_at"
+        "id, store, items_total, delivery_fee, recorded_by, source, trolley_handoff_id,
+         store_order_id, bought_at"
     };
 }
 
@@ -30,6 +31,7 @@ macro_rules! purchase_columns {
          bp.category, bp.category_source, p.bought_at"
     };
 }
+pub(super) use order_columns;
 pub(super) use purchase_columns;
 
 /// `purchases p` joined to its product's row. Every purchase has one (a
@@ -56,7 +58,8 @@ pub struct NewOrder<'a> {
 /// The columns one purchase writes.
 #[derive(Debug)]
 pub struct NewPurchase<'a> {
-    pub grocery_item_id: Uuid,
+    /// `None` for a purchase read from the store's order history.
+    pub grocery_item_id: Option<Uuid>,
     pub item_name: &'a str,
     pub item_key: &'a str,
     pub item_status_before: GroceryItemStatus,

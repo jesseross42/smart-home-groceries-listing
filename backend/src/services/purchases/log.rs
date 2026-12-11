@@ -5,8 +5,10 @@
 
 use uuid::Uuid;
 
+use super::import::Imported;
 use crate::error::ApiError;
 use crate::models::db::{PurchaseOrder, TrolleyHandoff, TrolleyHandoffLine};
+use crate::services::stores::Store;
 
 /// A filled trolley was saved as bought.
 pub fn saved(order: &PurchaseOrder, purchases: usize, items_moved: usize) {
@@ -67,4 +69,15 @@ pub fn undone(order: &PurchaseOrder, items_restored: usize, user_id: &str) {
 /// Categories were worked out again for every bought product.
 pub fn recategorised(products: usize, changed: usize) {
     tracing::info!(products, changed, "bought products re-categorised");
+}
+
+/// Orders from a store's order history were imported.
+pub fn orders_imported(store: Store, result: &Imported) {
+    tracing::info!(
+        %store,
+        imported = result.imported,
+        already_saved = result.already_saved,
+        matched_trolley_fills = result.matched,
+        "store order history imported"
+    );
 }

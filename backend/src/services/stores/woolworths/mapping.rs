@@ -109,7 +109,7 @@ fn deal(tag: &Tag, member_only: bool) -> Option<Deal> {
         .map(str::to_string)
         .unwrap_or_else(|| format!("{} for ${group_price}", multibuy.quantity));
     Some(Deal {
-        group_id: offer_group(tag, &description),
+        group_id: offer_group(tag),
         description,
         min_quantity: multibuy.quantity,
         unit_price: (group_price / Decimal::from(multibuy.quantity)).round_dp(4),
@@ -117,18 +117,14 @@ fn deal(tag: &Tag, member_only: bool) -> Option<Deal> {
     })
 }
 
-/// The offer a mix-and-match multibuy belongs to.
+/// The offer a multibuy belongs to: the `/Shop/OfferGroup/<id>` link in its
+/// tag.
 ///
-/// Only an offer worded "Any N for $X" mixes different products. A plain
-/// "2 for $6.50" links to an offer page too, but is priced per product.
-fn offer_group(tag: &Tag, description: &str) -> Option<String> {
-    if !description
-        .to_lowercase()
-        .split_whitespace()
-        .any(|word| word == "any")
-    {
-        return None;
-    }
+/// Every product in one offer group counts towards the same multibuy, however
+/// the tag is worded: a live trolley on 2026-12-03 priced one Coca-Cola Classic
+/// and one Coca-Cola Zero Sugar, both "2 for $4.50" in offer group `23894763`,
+/// at $4.50 together. A product alone in its group pools only with itself.
+fn offer_group(tag: &Tag) -> Option<String> {
     let html = tag.tag_content.as_deref()?;
     let (_, after) = html.split_once("/OfferGroup/")?;
     let id: String = after.chars().take_while(char::is_ascii_digit).collect();
@@ -201,7 +197,7 @@ mod tests {
                 description: "2 for $6.50".into(),
                 min_quantity: 2,
                 unit_price: dec!(3.25),
-                group_id: None,
+                group_id: Some("24787902".into()),
                 member_only: false,
             }]
         );
@@ -218,6 +214,26 @@ mod tests {
         let found = deal(&tag, false).unwrap();
         assert_eq!(found.group_id.as_deref(), Some("24787902"));
         assert_eq!(found.unit_price, dec!(5));
+    }
+
+    #[test]
+    fn products_in_one_live_offer_group_share_it() {
+        let json = include_str!("../../../../tests/fixtures/woolworths/search_offer_groups.json");
+        let found = products(serde_json::from_str(json).unwrap(), "https://example.test");
+        let group = |id: &str| {
+            let product = found.iter().find(|p| p.product_id == id).unwrap();
+            product.deals.first().and_then(|d| d.group_id.clone())
+        };
+        assert_eq!(group("32731").as_deref(), Some("23894763"));
+        assert_eq!(group("623034").as_deref(), Some("23894763"));
+        assert_eq!(group("703393").as_deref(), Some("25392026"));
+        assert_eq!(group("707972").as_deref(), Some("25392026"));
+        let pepsi = found.iter().find(|p| p.product_id == "7985").unwrap();
+        assert!(pepsi.deals.is_empty());
+        let coke = found.iter().find(|p| p.product_id == "32731").unwrap();
+        assert_eq!(coke.deals[0].description, "2 for $4.50");
+        assert_eq!(coke.deals[0].unit_price, dec!(2.25));
+        assert!(!coke.deals[0].member_only);
     }
 
     #[test]

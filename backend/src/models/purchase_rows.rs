@@ -16,6 +16,8 @@ use crate::services::stores::Store;
 pub enum PurchaseSource {
     /// The "Fill trolley" bookmarklet reported that it filled the trolley.
     TrolleyFill,
+    /// Read from the store's own order history (`services/purchases/import`).
+    StoreOrder,
 }
 
 /// Where a product's category came from (`bought_products.category_source`).
@@ -43,6 +45,8 @@ pub struct PurchaseOrder {
     pub recorded_by: String,
     pub source: PurchaseSource,
     pub trolley_handoff_id: Option<Uuid>,
+    /// The store's own id for the order, once known.
+    pub store_order_id: Option<String>,
     pub bought_at: DateTime<Utc>,
 }
 

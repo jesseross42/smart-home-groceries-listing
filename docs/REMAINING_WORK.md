@@ -25,7 +25,8 @@ behavioral contract.
 - [#70 — Read live delivery windows and fees from Woolworths and Coles](https://github.com/jesseross42/smart-home-groceries-listing/issues/70)
 - [#71 — Add one-tap order placement through the desktop app](https://github.com/jesseross42/smart-home-groceries-listing/issues/71)
 - [#78 — Import Woolworths and Coles order history](https://github.com/jesseross42/smart-home-groceries-listing/issues/78)
-- [#84 — Decide whether checkout extras are in scope](https://github.com/jesseross42/smart-home-groceries-listing/issues/84)
+- [#122 — Detect a saved payment method before checkout](https://github.com/jesseross42/smart-home-groceries-listing/issues/122)
+- [#123 — Track placed orders](https://github.com/jesseross42/smart-home-groceries-listing/issues/123)
 
 ### Integration follow-ups and maintenance
 
